@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💗</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f6cfd7;
+  font-family:'Poppins', sans-serif;
+}
+
+.card{
+  background:#fff;
+  width:320px;
+  padding:25px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+}
+
+.card img.teddy{
+  width:120px;
+}
+
+h2{
+  color:#333;
+  font-size:18px;
+  margin:15px 0 25px;
+}
+
+.buttons{
+  position:relative;
+  height:50px;
+}
+
+button{
+  border:none;
+  padding:10px 22px;
+  border-radius:20px;
+  font-size:15px;
+  cursor:pointer;
+}
+
+#yes{
+  background:#ff4d79;
+  color:white;
+}
+
+#no{
+  background:#e0e0e0;
+  color:#333;
+  position:absolute;
+  right:0;
+}
+
+#gif{
+  display:none;
+  margin-top:20px;
+  width:200px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+
+  
+  <h2>Nirali will you be my valentine? 💗</h2>
+
+  <div class="buttons">
+    <button id="yes" onclick="yesClick()">Yes</button>
+    <button id="no" onmouseover="moveNo()">No</button>
+  </div>
+
+  <img id="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+</div>
+
+<script>
+function moveNo(){
+  let btn=document.getElementById("no");
+  let x=Math.random()*200;
+  let y=Math.random()*40;
+  btn.style.transform=`translate(${x}px,${y}px)`;
+}
+
+function yesClick(){
+  document.querySelector("h2").innerText="Yayyy 💖 I knew it!";
+  document.querySelector(".buttons").style.display="none";
+  document.getElementById("gif").style.display="block";
+}
+</script>
+
+</body>
+</html>
